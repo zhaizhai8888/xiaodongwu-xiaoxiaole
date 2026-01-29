@@ -1,0 +1,222 @@
+.main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+    animation: fadeIn 0.6s ease-out;
+}
+
+.container {
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    animation: slideUp 0.6s ease-out;
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-md);
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xl);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.leaderboard {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    padding: var(--spacing-xl);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: var(--spacing-xl);
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.emptyState {
+    text-align: center;
+    padding: var(--spacing-xl);
+}
+
+.emptyText {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.emptyHint {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.scoreList {
+    width: 100%;
+}
+
+.scoreItem {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: all var(--transition-normal) ease;
+    animation: slideUp 0.4s ease-out backwards;
+}
+
+.scoreItem:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.scoreItem:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.scoreItem:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.scoreItem:nth-child(4) {
+    animation-delay: 0.25s;
+}
+
+.scoreItem:nth-child(5) {
+    animation-delay: 0.3s;
+}
+
+.scoreItem:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(8px);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.scoreItem.rank1 {
+    border-color: rgba(255, 215, 0, 0.5);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.scoreItem.rank2 {
+    border-color: rgba(192, 192, 192, 0.5);
+    background: rgba(192, 192, 192, 0.1);
+}
+
+.scoreItem.rank3 {
+    border-color: rgba(205, 127, 50, 0.5);
+    background: rgba(205, 127, 50, 0.1);
+}
+
+.rank {
+    font-size: 1.8rem;
+    min-width: 50px;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.playerInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+}
+
+.playerName {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.date {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.score {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-accent);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+}
+
+.primaryButton,
+.secondaryButton {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal) ease;
+}
+
+.primaryButton {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: var(--text-primary);
+}
+
+.primaryButton:hover {
+    box-shadow: 0 8px 24px rgba(255, 107, 157, 0.4);
+    transform: translateY(-2px);
+}
+
+.secondaryButton {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.secondaryButton:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .scoreItem {
+        gap: var(--spacing-md);
+        padding: var(--spacing-md);
+    }
+
+    .rank {
+        font-size: 1.5rem;
+        min-width: 40px;
+    }
+
+    .playerName {
+        font-size: 1rem;
+    }
+
+    .score {
+        font-size: 1.5rem;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}

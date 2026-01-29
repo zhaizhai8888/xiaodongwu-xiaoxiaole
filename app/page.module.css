@@ -1,0 +1,82 @@
+.main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xl);
+}
+
+.container {
+    text-align: center;
+    animation: slideUp 0.6s ease-out;
+}
+
+.title {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-md);
+    background: linear-gradient(45deg, #fff, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xl);
+    letter-spacing: 2px;
+}
+
+.buttonGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    align-items: center;
+}
+
+.primaryButton,
+.secondaryButton {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 12px;
+    min-width: 200px;
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-normal) ease;
+}
+
+.primaryButton {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: var(--text-primary);
+}
+
+.primaryButton:hover {
+    box-shadow: 0 8px 24px rgba(255, 107, 157, 0.4);
+    transform: translateY(-4px);
+}
+
+.secondaryButton {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--text-primary);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.secondaryButton:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-4px);
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+    }
+}

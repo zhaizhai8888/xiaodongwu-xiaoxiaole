@@ -1,0 +1,66 @@
+# zjydnjbot Configuration
+
+# LLM Services
+llm:
+  # Main chat model via vLLM
+  vllm_url: http://192.168.2.96:8000/v1
+  vllm_model: qwen
+  
+  # Xinference reranker
+  xinference_url: http://192.168.2.96:9997/v1
+  rerank_model: bce-reranker-base_v1
+  
+  # Intent rewriting service
+  intent_rewrite_url: http://192.168.2.96:8005/v1
+  
+  # Model parameters
+  temperature: 0.7
+  max_tokens: 2048
+  top_p: 0.9
+  stream: true
+
+# Speech-to-Text Service
+stt:
+  enabled: false  # Set to true to enable STT
+  url: http://192.168.2.96:8003
+  language: zh
+
+# Agent Configuration
+agent:
+  # Conversation settings
+  max_history_turns: 20
+  context_window: 24576  # Max tokens for context
+  
+  # Tool settings
+  enable_tools: false  # Set to true after enabling --tool-call-parser in vLLM
+  max_tool_iterations: 5
+  tool_timeout: 30  # seconds
+  
+  # Response settings
+  verbose: true
+  show_thinking: false
+
+# Tool Configuration
+tools:
+  file_tools:
+    enabled: true
+    safe_mode: true  # Restrict to certain directories
+    allowed_paths:
+      - /Users/zhai/antigravity01/zjydnjbot/workspace
+      - /tmp/zjydnjbot
+  
+  code_tools:
+    enabled: true
+    sandbox: true  # Use RestrictedPython
+    timeout: 10  # seconds
+  
+  web_tools:
+    enabled: true
+    max_content_length: 100000  # characters
+    user_agent: "zjydnjbot/1.0"
+
+# Logging
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  file: logs/zjydnjbot.log
+  console: true
